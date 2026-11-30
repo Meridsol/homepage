@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Meridsol Consulting – butikinė konsultacijų įmonė Lietuvoje ir tarptautinėse rinkose.">
   <title>Meridsol Consulting | Strateginės konsultacijos</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap">
+
   <style>
     :root {
       color-scheme: light;
@@ -24,7 +26,7 @@
       flex-direction: column;
       background: #fff;
       color: var(--ink);
-      font: 1rem/1.6 system-ui, sans-serif;
+      font: 400 1rem/1.6 "Source Sans 3", system-ui, sans-serif;
     }
 
     .wrap { width: min(84%, 1320px); margin-inline: auto; }
@@ -41,23 +43,30 @@
     }
 
     .brand {
-      display: inline-flex;
-      flex-direction: column;
+      position: relative;
+      width: 144px;
+      height: 52px;
+      flex: 0 0 144px;
+      overflow: hidden;
+    }
+
+    .brand img {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: auto;
+      transform: translateY(-51%);
+    }
+
+    nav {
+      display: flex;
       align-items: center;
-      text-decoration: none;
+      gap: clamp(.75rem, 3vw, 2.5rem);
+      font-size: .95rem;
     }
 
-    .brand-name { font: 2.15rem/1 var(--serif); letter-spacing: -.055em; }
-
-    .brand-label {
-      margin-top: .4rem;
-      font-size: .63rem;
-      font-weight: 600;
-      letter-spacing: .23em;
-      padding-inline-start: .23em;
-    }
-
-    nav { display: flex; align-items: center; gap: clamp(.75rem, 3vw, 2.5rem); font-size: .9rem; }
     .language { white-space: nowrap; }
     nav a, footer a { text-decoration: none; }
     nav a:hover, footer a:hover { text-decoration: underline; }
@@ -89,8 +98,18 @@
     }
 
     p { margin: 0; }
-    .hero-copy p { max-width: 42ch; color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.2rem); }
-    .contact-link { display: inline-block; margin-top: 1.4rem; color: var(--accent); }
+
+    .hero-copy p {
+      max-width: 42ch;
+      color: var(--muted);
+      font-size: 1.1875rem;
+    }
+
+    .contact-link {
+      display: inline-block;
+      margin-top: 1.4rem;
+      color: var(--accent);
+    }
 
     .philosophy {
       border-block: 1px solid var(--line);
@@ -106,7 +125,7 @@
       flex-wrap: wrap;
       gap: 1rem 2rem;
       padding-block: 1.5rem 2rem;
-      font-size: .87rem;
+      font-size: .9rem;
     }
 
     .contacts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
@@ -130,25 +149,29 @@
       margin-bottom: 1.25rem;
     }
 
-    .dialog-header h2 { margin: 0; font: 400 2rem/1.15 var(--serif); }
+    .dialog-header h2 { margin: 0; font-size: 1.6rem; font-weight: 600; }
     .dialog-header button { min-width: 2.75rem; min-height: 2.75rem; font-size: 1.5rem; }
     .dialog-links { display: grid; justify-items: start; gap: .75rem; }
 
     @media (max-width: 760px) {
       .wrap { width: 90%; }
       header { min-height: 5rem; }
-      nav { gap: .65rem; font-size: .85rem; }
-      .brand-name { font-size: 1.85rem; }
+      nav { gap: .65rem; font-size: .9rem; }
       .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 3.5rem; }
       h1 { font-size: clamp(2.25rem, 7.5vw, 3.5rem); }
+      .hero-copy p { font-size: 1.125rem; }
+    }
+
+    @media (max-width: 480px) {
+      .brand { width: 120px; height: 44px; flex-basis: 120px; }
     }
   </style>
 </head>
+
 <body id="top">
   <header class="wrap">
-    <a class="brand" href="#top" aria-label="Meridsol Consulting" lang="en">
-      <span class="brand-name">Meridsol</span>
-      <span class="brand-label">CONSULTING</span>
+    <a class="brand" href="#top">
+      <img src="./meridsol-logo.png" alt="Meridsol Consulting" width="144" height="144">
     </a>
 
     <nav aria-label="Pagrindinė navigacija">
@@ -203,8 +226,8 @@
     const byId = (id) => document.getElementById(id);
     const contactDialog = byId("contact-dialog");
 
-    for (const link of document.querySelectorAll("[data-open-contact]")) {
-      if (typeof contactDialog.showModal === "function") {
+    if (typeof contactDialog.showModal === "function") {
+      for (const link of document.querySelectorAll("[data-open-contact]")) {
         link.setAttribute("aria-haspopup", "dialog");
         link.addEventListener("click", (event) => {
           event.preventDefault();
