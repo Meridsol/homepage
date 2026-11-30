@@ -1,191 +1,97 @@
-<!doctype html>
-<html lang="lt">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meridsol Consulting – butikinė konsultacijų įmonė Lietuvoje ir tarptautinėse rinkose.">
-  <title>Meridsol Consulting | Strateginės konsultacijos</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #18232e;
-      --muted: #495461;
-      --accent: #1a428a;
-      --line: #d9dfe4;
-      --serif: Georgia, "Times New Roman", serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: #fff;
-      color: var(--ink);
-      font: 1rem/1.6 system-ui, sans-serif;
-    }
-    .wrap { width: min(84%, 1320px); margin-inline: auto; }
-    a { color: inherit; text-underline-offset: .25em; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    header, .philosophy, footer { border-bottom: 1px solid var(--line); }
-    header {
-      min-height: 6rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    .brand { display: inline-flex; flex-direction: column; text-decoration: none; }
-    .brand-name { font: 2.15rem/1 var(--serif); letter-spacing: -.055em; }
-    .brand-label { margin-top: .4rem; font-size: .63rem; font-weight: 600; letter-spacing: .23em; }
-    nav { display: flex; align-items: center; gap: clamp(.75rem, 3vw, 2.5rem); font-size: .9rem; }
-    nav a, footer a { text-decoration: none; }
-    nav a:hover, footer a:hover { text-decoration: underline; }
-    .language { white-space: nowrap; }
-    button {
-      padding: .2em;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      cursor: pointer;
-    }
-    button[aria-pressed="true"] { font-weight: 700; }
-    main { flex: 1; }
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: clamp(2.5rem, 7vw, 7rem);
-      align-items: center;
-      padding-block: clamp(5rem, 11vw, 10rem);
-    }
+<style>
+  .brand {
+    align-items: center;
+  }
+
+  .brand-label {
+    text-indent: .23em;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5.25vw, 4.875rem);
+    line-height: 1.08;
+    letter-spacing: -.038em;
+  }
+
+  @media (max-width: 760px) {
     h1 {
-      margin: 0;
-      font: 400 clamp(3.25rem, 6.5vw, 7rem)/.98 var(--serif);
-      letter-spacing: -.06em;
+      font-size: clamp(2.25rem, 8vw, 3.5rem);
     }
-    p { margin: 0; }
-    .hero-copy p {
-      max-width: 40ch;
-      color: var(--muted);
-      font-size: clamp(1rem, 1.45vw, 1.2rem);
-    }
-    .contact-link { display: inline-block; margin-top: 1.5rem; color: var(--accent); }
-    .philosophy {
-      border-top: 1px solid var(--line);
-      padding-block: clamp(2rem, 5vw, 4.5rem);
-    }
-    .philosophy p { max-width: 68ch; }
-    footer {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 1rem 2rem;
-      padding-block: 1.5rem 2rem;
-      border-bottom: 0;
-      font-size: .87rem;
-    }
-    .contacts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-    .legal { color: var(--muted); }
-    @media (max-width: 760px) {
-      .wrap { width: 90%; }
-      header { min-height: 5rem; }
-      .hero { grid-template-columns: 1fr; gap: 1.75rem; padding-block: 3.75rem; }
-      h1 { font-size: clamp(2.65rem, 9vw, 4.5rem); }
-    }
-  </style>
-</head>
-<body>
-  <header class="wrap">
-    <a class="brand" href="#top" aria-label="Meridsol Consulting" lang="en">
-      <span class="brand-name">Meridsol</span>
-      <span class="brand-label">CONSULTING</span>
-    </a>
-    <nav aria-label="Pagrindinė navigacija">
-      <span class="language">
-        <button id="lt" type="button" lang="lt" aria-label="Lietuvių" aria-pressed="true">LT</button>
-        <span aria-hidden="true">/</span>
-        <button id="en" type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
-      </span>
-      <a id="nav-contact" href="#contact">Kontaktai</a>
-    </nav>
-  </header>
+  }
 
-  <main id="top" class="wrap">
-    <section class="hero" aria-labelledby="headline">
-      <h1 id="headline">Strateginės konsultacijos</h1>
-      <div class="hero-copy">
-        <p id="intro">Meridsol Consulting – butikinė konsultacijų įmonė. Konsultuojame verslo plėtros, finansavimo, investicijų ir reguliavimo klausimais Lietuvoje bei užsienio rinkose.</p>
-        <a class="contact-link" href="#contact"><span id="cta">Susisiekti</span> <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
+  #contact-dialog {
+    width: min(30rem, calc(100% - 2rem));
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+  }
 
-    <div class="philosophy">
-      <p><strong id="name">Meridsol, arba Meridian Solutions</strong><span id="philosophy"> – mūsų konsultavimo filosofija remiasi tiesiausiu keliu į rezultatą. Kiekviename projekte susitelkiame į tai, kas iš esmės lemia jo sėkmę.</span></p>
-    </div>
-  </main>
+  #contact-dialog::backdrop {
+    background: rgb(24 35 46 / 42%);
+  }
 
-  <footer id="contact" class="wrap">
-    <div class="contacts">
-      <span id="city">Vilnius, Lietuva</span>
-      <a href="mailto:info@meridsol.com">info@meridsol.com</a>
-      <a href="tel:+37063145220">+370 631 45 220</a>
-      <a href="https://www.linkedin.com/company/meridsol-consulting/">LinkedIn <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="legal">© <span id="year">2026</span> Meridsol Consulting. <span id="rights">Visos teisės saugomos.</span></div>
-  </footer>
+  .contact-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
 
-  <script>
-    const byId = (id) => document.getElementById(id);
-    const english = {
-      "nav-contact": "Contact",
-      headline: "Strategic Advisory",
-      intro: "Meridsol Consulting is a boutique advisory firm. We advise on business expansion, financing, investment and regulation in Lithuania and international markets.",
-      cta: "Get in touch",
-      name: "Meridsol, or Meridian Solutions",
-      philosophy: " – our approach to advisory is to take the most direct route to the desired outcome. On each engagement, we focus on what will make the greatest difference.",
-      city: "Vilnius, Lithuania",
-      rights: "All rights reserved."
-    };
-    const lithuanian = Object.fromEntries(
-      Object.keys(english).map((id) => [id, byId(id).textContent])
-    );
+  .contact-dialog-header h2 {
+    margin: 0;
+    font: 400 2rem/1.15 var(--serif);
+  }
 
-    function setLanguage(language, updateAddress = false) {
-      const isEnglish = language === "en";
-      document.documentElement.lang = language;
-      document.title = isEnglish
-        ? "Meridsol Consulting | Strategic Advisory"
-        : "Meridsol Consulting | Strateginės konsultacijos";
-      document.querySelector("nav").setAttribute(
-        "aria-label", isEnglish ? "Main navigation" : "Pagrindinė navigacija"
-      );
-      byId("lt").setAttribute("aria-pressed", String(!isEnglish));
-      byId("en").setAttribute("aria-pressed", String(isEnglish));
-      for (const [id, value] of Object.entries(isEnglish ? english : lithuanian)) {
-        byId(id).textContent = value;
-      }
-      if (updateAddress && location.protocol !== "file:") {
-        const url = new URL(location.href);
-        url.searchParams.set("lang", language);
-        history.replaceState(null, "", url);
-      }
+  .contact-dialog-header form {
+    margin: 0;
+  }
+
+  #contact-dialog-close {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-size: 1.5rem;
+  }
+
+  #contact-dialog-links {
+    display: grid;
+    justify-items: start;
+    gap: .75rem;
+  }
+</style>
+
+<dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
+  <div class="contact-dialog-header">
+    <h2 id="contact-dialog-title">Kontaktai</h2>
+    <form method="dialog">
+      <button id="contact-dialog-close" type="submit" aria-label="Uždaryti" autofocus>×</button>
+    </form>
+  </div>
+  <div id="contact-dialog-links"></div>
+</dialog>
+
+<script>
+  (() => {
+    const contactDialog = document.getElementById("contact-dialog");
+    const title = document.getElementById("contact-dialog-title");
+    const closeButton = document.getElementById("contact-dialog-close");
+    const links = document.getElementById("contact-dialog-links");
+
+    for (const link of document.querySelectorAll("#contact .contacts a")) {
+      links.append(link.cloneNode(true));
     }
 
-    byId("lt").addEventListener("click", () => setLanguage("lt", true));
-    byId("en").addEventListener("click", () => setLanguage("en", true));
-    setLanguage(new URLSearchParams(location.search).get("lang") === "en" ? "en" : "lt");
+    for (const trigger of document.querySelectorAll("#nav-contact, .contact-link")) {
+      trigger.addEventListener("click", (event) => {
+        if (typeof contactDialog.showModal !== "function") return;
 
-    const yearFormat = new Intl.DateTimeFormat("en", {
-      year: "numeric", timeZone: "Europe/Vilnius"
-    });
-    function updateYear() {
-      byId("year").textContent = yearFormat.format(new Date());
+        event.preventDefault();
+        const isEnglish = document.documentElement.lang === "en";
+        title.textContent = isEnglish ? "Contact" : "Kontaktai";
+        closeButton.setAttribute("aria-label", isEnglish ? "Close" : "Uždaryti");
+        contactDialog.showModal();
+      });
     }
-    updateYear();
-    window.addEventListener("pageshow", updateYear);
-    window.setInterval(updateYear, 60_000);
-  </script>
-</body>
-</html>
+  })();
+</script>
